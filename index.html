@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharing Sessions | Rusli Abdulah</title>
+<meta name="description" content="Kumpulan slide sharing session dan pelatihan Rusli Abdulah">
+<style>
+  :root { --hijau: #006847; --hijaumuda: #e2f0e8; --biru: #003399; --merah: #c8102e; --abu: #5a5a5a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1a1a1a; background: #f6f8f7; }
+  header { background: var(--hijau); color: #fff; padding: 36px 20px 28px; }
+  header .wrap, main { max-width: 920px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font-size: 28px; }
+  header p { margin: 0; opacity: .9; }
+  header a { color: #fff; }
+  main { padding: 24px 20px 48px; }
+  #q { width: 100%; padding: 10px 12px; font-size: 15px; border: 1px solid #cfd8d3; border-radius: 6px; margin-bottom: 18px; }
+  .year { color: var(--hijau); font-size: 14px; font-weight: 700; letter-spacing: .04em; margin: 22px 0 8px; }
+  .card { display: block; background: #fff; border: 1px solid #dde5e0; border-left: 4px solid var(--hijau);
+          border-radius: 6px; padding: 14px 16px; margin-bottom: 10px; color: inherit; text-decoration: none; }
+  .card:hover { border-color: var(--biru); border-left-color: var(--biru); }
+  .card h2 { margin: 0 0 4px; font-size: 18px; color: var(--biru); }
+  .card .sub { margin: 0 0 8px; color: var(--abu); font-size: 14px; }
+  .meta { font-size: 13px; color: var(--abu); display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+  .tag { background: var(--hijaumuda); color: var(--hijau); border-radius: 10px; padding: 1px 8px; font-size: 12px; }
+  .kind { color: var(--merah); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+  #empty { color: var(--abu); display: none; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Sharing Sessions &amp; Talks</h1>
+  <p>Rusli Abdulah · GSID Nagoya University · INDEF · <a href="https://www.regio28.com">regio28.com</a></p>
+</div></header>
+<main>
+  <input id="q" type="search" placeholder="Cari judul, acara, atau tag…" aria-label="Cari slide">
+  <div id="list"></div>
+  <p id="empty">Tidak ada slide yang cocok.</p>
+</main>
+<script>
+  const label = { beamer: "Slide PDF", html: "Slide HTML", link: "Tautan luar" };
+  function href(t) {
+    if (t.type === "beamer") return "viewer.html?talk=" + encodeURIComponent(t.id);
+    if (t.type === "html") return "talks/" + t.id + "/" + (t.file || "index.html");
+    return t.url;
+  }
+  function esc(s) { return String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+  fetch("talks.json").then(r => r.json()).then(talks => {
+    talks.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const list = document.getElementById("list"), q = document.getElementById("q");
+    function draw() {
+      const k = q.value.trim().toLowerCase();
+      const shown = talks.filter(t => !k || [t.title, t.subtitle, t.event, (t.tags || []).join(" ")].join(" ").toLowerCase().includes(k));
+      let html = "", year = "";
+      for (const t of shown) {
+        const y = String(t.date).slice(0, 4);
+        if (y !== year) { year = y; html += '<div class="year">' + esc(y) + "</div>"; }
+        const ext = t.type === "link" ? ' target="_blank" rel="noopener"' : "";
+        html += '<a class="card" href="' + esc(href(t)) + '"' + ext + ">" +
+          "<h2>" + esc(t.title) + "</h2>" +
+          (t.subtitle ? '<p class="sub">' + esc(t.subtitle) + "</p>" : "") +
+          '<div class="meta"><span class="kind">' + esc(label[t.type] || t.type) + "</span>" +
+          "<span>" + esc(t.event) + "</span><span>" + esc(t.date) + "</span>" +
+          (t.tags || []).map(g => '<span class="tag">' + esc(g) + "</span>").join("") + "</div></a>";
+      }
+      list.innerHTML = html;
+      document.getElementById("empty").style.display = shown.length ? "none" : "block";
+    }
+    q.addEventListener("input", draw); draw();
+  }).catch(e => { document.getElementById("list").textContent = "Gagal memuat talks.json: " + e.message; });
+</script>
+</body>
+</html>

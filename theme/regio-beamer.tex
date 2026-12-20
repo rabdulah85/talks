@@ -1,0 +1,112 @@
+% =====================================================================
+%  Tema Beamer bersama untuk semua sharing session -- Rusli Abdulah
+%  Headline/footline hijau, judul slide biru, penekanan merah (\alert / \red)
+%  Dipakai dengan: \input{../../theme/regio-beamer}
+%  Dokumen harus memakai: \documentclass[aspectratio=169,11pt,xcolor=table]{beamer}
+% =====================================================================
+% ---------- Paket ----------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+% \usepackage[bahasai]{babel}  % opsional: pemenggalan kata Indonesia (butuh paket babel-indonesian)
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{pgfgantt}
+\usepackage[most]{tcolorbox}
+
+% Lokasi gambar: folder talk dan subfolder public/, baik dikompilasi dari folder talk maupun dari root
+\providecommand{\talkid}{}
+\graphicspath{{./}{public/}{talks/\talkid/}{talks/\talkid/public/}}
+
+% Mode catatan pembicara (diaktifkan oleh notes.tex di folder talk)
+\ifdefined\shownotes
+  \setbeameroption{show only notes}
+\fi
+
+% ---------- Warna ----------------------------------------------------
+\definecolor{hijau}{RGB}{0,104,71}       % headline & footline
+\definecolor{hijaumuda}{RGB}{226,240,232}
+\definecolor{biru}{RGB}{0,51,153}        % judul slide
+\definecolor{merah}{RGB}{200,16,46}      % penekanan
+\definecolor{abu}{RGB}{90,90,90}
+
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=biru}
+\setbeamercolor{alerted text}{fg=merah}
+\setbeamercolor{frametitle}{fg=biru,bg=white}
+\setbeamercolor{title}{fg=biru}
+\setbeamercolor{subtitle}{fg=hijau}
+\setbeamercolor{headline bar}{fg=white,bg=hijau}
+\setbeamercolor{footline bar}{fg=white,bg=hijau}
+\setbeamercolor{footline mid}{fg=white,bg=hijau!80!black}
+\setbeamercolor{section in head/foot}{fg=white,bg=hijau}
+\setbeamercolor{itemize item}{fg=hijau}
+\setbeamercolor{itemize subitem}{fg=hijau}
+\setbeamercolor{enumerate item}{fg=hijau}
+\setbeamercolor{block title}{fg=white,bg=biru}
+\setbeamercolor{block body}{bg=biru!6}
+\setbeamercolor{block title alerted}{fg=white,bg=merah}
+\setbeamercolor{block body alerted}{bg=merah!6}
+\setbeamercolor{block title example}{fg=white,bg=hijau}
+\setbeamercolor{block body example}{bg=hijaumuda}
+
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{alerted text}{series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+% ---------- Headline hijau (navigasi bagian) -------------------------
+\setbeamertemplate{headline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.2ex,dp=1.2ex]{headline bar}%
+    \hspace*{1.2em}\insertsectionnavigationhorizontal{\dimexpr\paperwidth-2.4em\relax}{}{}%
+  \end{beamercolorbox}%
+}
+
+% ---------- Judul slide: biru di atas putih + garis hijau ------------
+\makeatletter
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.35ex}%
+  \begin{beamercolorbox}[wd=\textwidth,sep=0pt]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle%
+    \ifx\insertframesubtitle\@empty\else\\[-0.2ex]%
+      {\normalsize\color{abu}\insertframesubtitle}\fi
+  \end{beamercolorbox}%
+  \vspace*{-0.6ex}%
+  {\color{hijau}\rule{\textwidth}{1.2pt}}%
+}
+\makeatother
+
+% ---------- Footline hijau -------------------------------------------
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \begin{beamercolorbox}[wd=.30\paperwidth,ht=2.6ex,dp=1ex,left,leftskip=1.2em]{footline bar}%
+    \scriptsize\insertshortauthor
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.55\paperwidth,ht=2.6ex,dp=1ex,center]{footline mid}%
+    \scriptsize\insertshorttitle
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.15\paperwidth,ht=2.6ex,dp=1ex,right,rightskip=1.2em]{footline bar}%
+    \scriptsize\insertframenumber{} / \inserttotalframenumber
+  \end{beamercolorbox}}
+
+% ---------- Slide pembatas bagian ------------------------------------
+\AtBeginSection[]{%
+  \begin{frame}[plain,noframenumbering]
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[hijau] (current page.south west) rectangle (current page.north east);
+      \node[text=white,font=\small] at ($(current page.center)+(0,1.1)$)
+           {Bagian \thesection};
+      \node[text=white,font=\Huge\bfseries,text width=0.8\paperwidth,align=center]
+           at (current page.center) {\insertsectionhead};
+    \end{tikzpicture}
+  \end{frame}}
+
+% ---------- Perintah bantu -------------------------------------------
+\newcommand{\sumber}[1]{\par\vfill{\tiny\color{abu}Sumber: #1}}
+\newcommand{\red}[1]{\textcolor{merah}{\textbf{#1}}} % penekanan merah di dalam tabel
+\newcommand{\isi}[1]{{\color{merah}[\,#1\,]}}  % penanda yang harus Anda isi
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+

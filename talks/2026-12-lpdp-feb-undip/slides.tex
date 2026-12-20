@@ -1,0 +1,866 @@
+% =====================================================================
+%  Menuju PhD bersama LPDP -- Sharing Session FEB UNDIP
+%  Kompilasi dari folder ini: latexmk -pdf slides.tex
+%  Catatan pembicara       : latexmk -pdf notes.tex
+% =====================================================================
+\documentclass[aspectratio=169,11pt,xcolor=table]{beamer}
+\providecommand{\talkid}{2026-12-lpdp-feb-undip} % = nama folder talk ini (untuk path gambar)
+% Tema bersama. Jalan dari folder talk (lokal) maupun dari root repo (Overleaf).
+\IfFileExists{../../theme/regio-beamer.tex}{\input{../../theme/regio-beamer}}{\input{theme/regio-beamer}}
+
+% ---------- Metadata -------------------------------------------------
+\title[Menuju PhD bersama LPDP]{Menuju PhD bersama LPDP}
+\subtitle{Persiapan aplikasi, strategi seleksi, dan hidup sebagai mahasiswa doktoral di luar negeri}
+\author[Rusli Abdulah]{Rusli Abdulah}
+\institute{Ph.D.\ Candidate, GSID -- Nagoya University \;\textbar\; Peneliti INDEF\\
+           Awardee LPDP \;\textbar\; Alumni FEB Universitas Diponegoro}
+\date{Sharing Session -- Fakultas Ekonomika dan Bisnis UNDIP \\ \isi{tanggal sesi}}
+
+% =====================================================================
+\begin{document}
+
+% ---------- Slide judul ----------------------------------------------
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[hijau] (current page.north west) rectangle ([yshift=-0.9cm]current page.north east);
+    \fill[hijau] (current page.south west) rectangle ([yshift=0.5cm]current page.south east);
+  \end{tikzpicture}
+  \vspace{1.2cm}
+  \begin{center}
+    {\color{biru}\Huge\bfseries \inserttitle}\\[0.6em]
+    {\color{hijau}\large \insertsubtitle}\\[1.4em]
+    {\large\bfseries \insertauthor}\\[0.3em]
+    {\small \insertinstitute}\\[1.2em]
+    {\small\color{abu} \insertdate}
+  \end{center}
+\end{frame}
+
+% ---------- Tentang saya ---------------------------------------------
+\begin{frame}{Perkenalan singkat}
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+      \begin{itemize}
+        \item Alumni \textbf{FEB Universitas Diponegoro} \isi{prodi, angkatan}
+        \item S2: \isi{kampus, tahun}
+        \item \textbf{Awardee LPDP} untuk program doktoral \isi{tahun seleksi}
+        \item Ph.D.\ candidate di \textbf{Graduate School of International Development (GSID), Nagoya University}, Jepang
+        \item Peneliti \textbf{INDEF} (Institute for Development of Economics and Finance), Jakarta
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{block}{Riset disertasi}
+        \small Dampak kausal investasi infrastruktur (Dana Desa, Tol Trans Jawa) terhadap aktivitas ekonomi lokal, ketahanan pangan, dan lingkungan, dengan \alert{data satelit}, \alert{inferensi kausal}, dan ekonometrika spasial.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \note{Buka dengan cerita singkat: kapan pertama kali memutuskan S3, berapa kali mendaftar, dan satu hal yang paling Anda sesali tidak disiapkan lebih awal. Peserta lebih ingat cerita daripada daftar syarat.}
+\end{frame}
+
+% ---------- Agenda ---------------------------------------------------
+\begin{frame}{Agenda}
+  \begin{enumerate}
+    \setlength\itemsep{0.6em}
+    \item \textbf{Mengapa PhD, mengapa sekarang} \hfill {\small\color{abu}10 menit}
+    \item \textbf{Mengenal LPDP}: skema, syarat, jadwal, kewajiban \hfill {\small\color{abu}20 menit}
+    \item \textbf{Strategi aplikasi}: kampus, supervisor, proposal, esai, wawancara \hfill {\small\color{abu}25 menit}
+    \item \textbf{Hidup dan studi doktoral di luar negeri} \hfill {\small\color{abu}15 menit}
+    \item \textbf{Pulang, berkontribusi, dan rencana aksi} \hfill {\small\color{abu}10 menit}
+  \end{enumerate}
+  \vfill
+  \begin{tcolorbox}[colback=merah!6,colframe=merah,boxrule=0.6pt,arc=2pt,left=4pt,right=4pt,top=2pt,bottom=2pt]
+    \small Angka pada slide ini mengacu pada \textbf{Panduan Beasiswa LPDP 2026}. Panduan \alert{2027 belum terbit}; selalu cek ulang di laman resmi LPDP sebelum mendaftar.
+  \end{tcolorbox}
+\end{frame}
+
+% =====================================================================
+\section{Mengapa PhD}
+% =====================================================================
+
+\begin{frame}{Mengapa PhD bagi dosen dan peneliti FEB?}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Karier akademik}
+        \begin{itemize}\small
+          \item Jenjang jabatan fungsional dan peran sebagai promotor
+          \item Kualitas dan kuantitas publikasi bereputasi
+          \item Akreditasi program studi dan rasio dosen bergelar doktor
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Kapasitas riset}
+        \begin{itemize}\small
+          \item Metode mutakhir: inferensi kausal, data besar, data satelit
+          \item Jejaring internasional untuk riset bersama dan hibah
+          \item Kemampuan memimpin tim riset sendiri
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.8em}
+  \begin{exampleblock}{Pertanyaan yang perlu dijawab jujur sejak awal}
+    \small \alert{Apa pertanyaan riset yang ingin Anda tekuni 5--10 tahun ke depan?} Gelar adalah hasil sampingan; agenda riset adalah modal utama, baik untuk aplikasi maupun untuk bertahan selama studi.
+  \end{exampleblock}
+  \note{Ajak peserta menulis satu kalimat pertanyaan riset mereka di kertas sekarang juga (2 menit). Kembali ke kalimat itu di slide proposal dan esai: semua dokumen aplikasi berangkat dari sana.}
+\end{frame}
+
+\begin{frame}{\textit{Reality check}: PhD adalah maraton}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \item Lama studi umumnya \textbf{3--5 tahun}, bergantung negara dan sistem
+        \item LPDP membiayai studi doktoral \alert{maksimal 48 bulan}
+        \item Program yang lazimnya lebih panjang (mis.\ PhD ekonomi di AS, 5--6 tahun) butuh \alert{rencana pendanaan sisa waktu}
+        \item Setelah lulus: \textbf{wajib kembali dan berkontribusi} selama 2 kali masa studi
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{tcolorbox}[colback=hijaumuda,colframe=hijau,boxrule=0.6pt,arc=2pt,title=Pertimbangan pribadi,fonttitle=\bfseries\small]
+        \small
+        \begin{itemize}
+          \item Usia: dosen ber-NIDN maks.\ \textbf{47 tahun} (per 31 Des tahun pendaftaran)
+          \item Keluarga: ikut atau tidak?
+          \item Tugas di home base: siapa yang menggantikan?
+          \item Kesiapan finansial di bulan-bulan awal
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+  \sumber{Panduan Beasiswa LPDP SHARE 2026.}
+\end{frame}
+
+\begin{frame}{Lanskap 2027: ekonomi bersaing lebih ketat}
+  \begin{itemize}
+    \setlength\itemsep{0.3em}
+    \item LPDP 2027 tetap memprioritaskan \textbf{STEM}; laporan media menyebut sekitar \alert{80\% kuota} untuk STEM
+    \item Ilmu ekonomi masuk skema \textbf{SHARE} (Social, Humanities, Art for People, Religious Studies, Economics) $\Rightarrow$ kuota relatif lebih kecil
+    \item Target penerima 2027 disebut sekitar \textbf{12.000 awardee} (paparan LPDP di Komisi XI DPR, September 2026)
+  \end{itemize}
+  \vspace{0.6em}
+  \begin{exampleblock}{Implikasi bagi pelamar dari FEB}
+    \small
+    \begin{itemize}
+      \item Tonjolkan \alert{relevansi kebijakan} dan dampak terukur bagi pembangunan daerah/nasional
+      \item Kuatkan metode dan data: data mikro BPS, data satelit, inferensi kausal
+      \item Siapkan jalur paralel: \textbf{co-funding/kemitraan} dan beasiswa lain
+    \end{itemize}
+  \end{exampleblock}
+  \sumber{Pojoksatu (2026), Journalarta (7 Nov 2026). Cek ulang kebijakan resmi 2027.}
+  \note{Tekankan bahwa angka 80\% berasal dari pemberitaan, bukan panduan resmi 2027. Pesannya bukan menakut-nakuti: topik ekonomi tetap bisa kuat bila dibingkai dengan data, metode kuantitatif, dan dampak kebijakan yang jelas, misalnya ketahanan pangan, energi, atau infrastruktur.}
+\end{frame}
+
+% =====================================================================
+\section{Mengenal LPDP}
+% =====================================================================
+
+\begin{frame}{Skema yang relevan bagi ekonom}
+  \renewcommand{\arraystretch}{1.2}\small
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}L@{}}
+    \toprule
+    \textbf{Skema} & \textbf{Catatan} \\
+    \midrule
+    \textbf{SHARE} (reguler) & Jalur utama ilmu sosial dan ekonomi; dalam dan luar negeri; skema penuh atau parsial \\
+    \textbf{Co-funding/ kemitraan} & Dibiayai bersama LPDP dan kampus mitra, jadwal sendiri (2026: tujuh program, 28 Okt--1 Des; antara lain Jepang, AS, Australia, Jerman, Irlandia) \\
+    \textbf{Program doktor khusus} & Mis.\ LPDP--France Program Doktor; pendaftaran paralel ke mitra dan LPDP \\
+    \textbf{Afirmasi} & Papua, daerah afirmasi, penyandang disabilitas \\
+    \bottomrule
+  \end{tabularx}
+  \vspace{0.4em}
+
+  \small \alert{Tips:} ikuti kanal resmi LPDP sepanjang tahun. Program kemitraan sering dibuka di luar jadwal Tahap 1/Tahap 2.
+  \sumber{Panduan LPDP SHARE 2026; Pojoksatu (2026) tentang co-funding; Panduan LPDP--France Program Doktor 2026.}
+\end{frame}
+
+\begin{frame}{Kategori pendaftar dan batas usia (jenjang doktor)}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \renewcommand{\arraystretch}{1.3}
+      \begin{tabular}{@{}lr@{}}
+        \toprule
+        \textbf{Kategori} & \textbf{Usia maks.} \\
+        \midrule
+        Umum & 40 \\
+        \rowcolor{hijaumuda}\textbf{Dosen ber-NIDN} & \alert{47} \\
+        PNS & 42 \\
+        PNS jabatan fungsional & 47 \\
+        TNI/POLRI & 45 \\
+        Papua \& daerah afirmasi & 50 \\
+        Disabilitas & 47 \\
+        \bottomrule
+      \end{tabular}
+      \par\smallskip{\scriptsize\color{abu}Usia dihitung per 31 Desember tahun pendaftaran.}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Untuk dosen FEB}
+        \small
+        \begin{itemize}
+          \item Siapkan \textbf{bukti NIDN} sebagai dokumen kategori
+          \item Dosen PNS: pelajari mana yang lebih menguntungkan, kategori dosen atau PNS, dan dokumen yang diminta (mis.\ surat usulan pejabat eselon II)
+          \item Sudah bergelar doktor? \alert{Tidak bisa} mendaftar S3 lagi
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \sumber{Panduan Beasiswa LPDP SHARE 2026.}
+\end{frame}
+
+\begin{frame}{Syarat IPK dan bahasa Inggris (doktor, kategori umum)}
+  \renewcommand{\arraystretch}{1.2}
+  \centering
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    & \textbf{Dalam negeri} & \textbf{Luar negeri} \\
+    \midrule
+    IPK (S2, skala 4) & \multicolumn{2}{c}{3,25} \\
+    IELTS & 6,0 & \red{7,0} \\
+    TOEFL iBT & 70 & \red{94} \\
+    PTE Academic & 50 & \red{65} \\
+    TOEFL ITP & 530 & -- \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.3em}
+  \begin{itemize}\footnotesize\raggedright
+    \item Sertifikat berlaku \textbf{2 tahun} sebelum batas yang ditetapkan panduan
+    \item Bagian PNS/TNI/POLRI panduan 2026 mencantumkan angka luar negeri lebih rendah (IELTS 6,5; iBT 80): \alert{konfirmasi ke LPDP}
+    \item Kampus tujuan bisa meminta skor \textbf{lebih tinggi} dari LPDP; yang berlaku adalah yang paling ketat
+  \end{itemize}
+  \sumber{Panduan Beasiswa LPDP SHARE 2026.}
+\end{frame}
+
+\begin{frame}{\textit{Letter of Acceptance} (LoA): kunci jalur luar negeri}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}
+        \setlength\itemsep{0.4em}
+        \item Studi luar negeri \alert{wajib LoA \textit{unconditional}}
+        \item LoA harus sesuai kampus dan prodi yang dipilih, dan memuat \textbf{tanggal mulai studi}
+        \item Syarat yang masih diperbolehkan terbatas, mis.\ sponsor, penyerahan ijazah/transkrip asli, atau deposit setelah seleksi akhir
+        \item Pemegang LoA \textit{unconditional} dari kampus prioritas mendapat \textbf{prioritas}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{exampleblock}{Bonus punya LoA}
+        \small Pendaftar dengan LoA yang memenuhi syarat \alert{dibebaskan dari Tes Bakat Skolastik}.
+      \end{exampleblock}
+      \vspace{0.3em}
+      \begin{alertblock}{Konsekuensi}
+        \small Proses LoA ke kampus luar negeri bisa makan \textbf{6--12 bulan}. Inilah alasan persiapan harus dimulai jauh sebelum LPDP dibuka.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \sumber{Panduan Beasiswa LPDP SHARE 2026.}
+  \note{Ceritakan berapa lama proses LoA Anda di Nagoya, dari email pertama ke supervisor sampai LoA terbit. Jelaskan beda LoA conditional dan unconditional dengan contoh syarat yang umum (skor bahasa, ijazah).}
+\end{frame}
+
+\begin{frame}{Dokumen yang perlu disiapkan}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{\color{hijau}Administratif}
+      \begin{itemize}\small
+        \item Biodata, KTP
+        \item Ijazah dan transkrip S2 (plus konversi IPK/penyetaraan bila dari luar negeri)
+        \item Sertifikat bahasa Inggris asli
+        \item LoA (bila ada)
+        \item Surat pernyataan
+        \item Dokumen kategori: bukti NIDN (dosen)
+        \item Surat rekomendasi (opsional; berlaku \alert{1 tahun})
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{\color{hijau}Substantif}
+      \begin{itemize}\small
+        \item \textbf{Esai komitmen kembali dan kontribusi}: \alert{1.500--2.000 kata}
+        \item \textbf{Proposal riset}: \alert{1.500--2.500 kata}
+        \item Profil dan pernyataan pribadi
+        \item Daftar publikasi dan prestasi
+        \item Surat pernyataan calon promotor/surat institusi (opsional)
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \sumber{Panduan Beasiswa LPDP SHARE 2026.}
+\end{frame}
+
+\begin{frame}{Tahapan seleksi: Tahap 1 2026 sebagai acuan}
+  \centering
+  \begin{tikzpicture}[
+      box/.style={draw=hijau,fill=hijaumuda,rounded corners=3pt,minimum height=1.55cm,
+                  text width=2.2cm,align=center,font=\footnotesize},
+      arr/.style={-{Stealth[length=2.5mm]},thick,hijau}]
+    \node[box] (a) {\textbf{Pendaftaran}\\22 Jan--23 Feb};
+    \node[box,right=0.32cm of a] (b) {\textbf{Seleksi admin.}\\24 Feb--12 Mar};
+    \node[box,right=0.32cm of b] (c) {\textbf{Tes Bakat Skolastik}\\15--28 Apr\\{\color{merah}(lewati bila ber-LoA)}};
+    \node[box,right=0.32cm of c] (d) {\textbf{Seleksi substansi}\\4 Mei--12 Jun};
+    \node[box,right=0.32cm of d,fill=biru!10,draw=biru] (e) {\textbf{Pengumuman}\\22 Jun};
+    \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e);
+  \end{tikzpicture}
+  \vspace{0.8em}
+  \begin{itemize}\small
+    \item \textbf{Tahap 2 2026}: pendaftaran 30 Jun--31 Jul; pengumuman akhir 30 Nov
+    \item \textbf{2027}: jadwal \alert{belum diumumkan} (per awal Des 2026). Pola dua tahap per tahun diperkirakan berlanjut
+    \item Seleksi administrasi punya \textbf{masa sanggah}; manfaatkan bila ada salah baca dokumen
+  \end{itemize}
+  \sumber{Panduan LPDP SHARE 2026; Metrotvnews (7 Jul 2026); Journalarta (7 Nov 2026).}
+\end{frame}
+
+\begin{frame}{Apa saja yang dibiayai?}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Dana pendidikan}
+        \small
+        \begin{itemize}
+          \item Pendaftaran dan SPP/\textit{tuition fee}
+          \item Tunjangan buku
+          \item Dana penelitian disertasi
+          \item Seminar internasional
+          \item Publikasi jurnal internasional
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Dana pendukung}
+        \small
+        \begin{itemize}
+          \item Transportasi, visa, asuransi kesehatan
+          \item Tunjangan kedatangan dan biaya hidup bulanan
+          \item \alert{Tunjangan keluarga (khusus doktor)}
+          \item Dana kompetisi internasional, dana darurat
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.6em}
+  \small Skema \textbf{penuh} menanggung semua komponen; skema \textbf{parsial} membagi komponen dengan pendaftar. Durasi pendanaan doktor \alert{maksimal 48 bulan}. Besaran nominal mengikuti ketentuan per negara.
+  \sumber{Panduan Beasiswa LPDP SHARE 2026.}
+\end{frame}
+
+\begin{frame}{Kewajiban dan garis merah}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Kewajiban awardee}
+        \small
+        \begin{itemize}
+          \item Kembali ke Indonesia dan berkontribusi selama \textbf{2 kali masa studi}
+          \item Tidak bekerja selama studi tanpa persetujuan LPDP
+          \item Tidak mengganti kewarganegaraan selama masa kontribusi
+          \item Melaporkan kelulusan
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{alertblock}{Garis merah}
+        \small
+        \begin{itemize}
+          \item \textbf{Pendanaan ganda} untuk studi bergelar
+          \item \textbf{Dokumen palsu}, termasuk sertifikat bahasa
+          \item Sanksi: pemberhentian, pengembalian dana, dan \alert{larangan ikut program LPDP}
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.6em}
+  \small LPDP secara terbuka mengingatkan pelamar agar tidak memalsukan tes TOEFL; pelanggar diblokir.
+  \sumber{Panduan Beasiswa LPDP SHARE 2026; Katadata (2026).}
+  \note{Bahas masa kontribusi dengan contoh angka: studi 4 tahun berarti kontribusi 8 tahun. Untuk dosen, kewajiban ini umumnya selaras dengan ikatan dinas di kampus, tetapi tetap cek aturan masing-masing.}
+\end{frame}
+
+% =====================================================================
+\section{Strategi aplikasi}
+% =====================================================================
+
+\begin{frame}{Rencana mundur 18 bulan}
+  \centering
+  \begin{ganttchart}[
+      x unit=0.47cm, y unit chart=0.5cm, y unit title=0.55cm,
+      hgrid, vgrid={*1{draw=black!10}},
+      title height=1,
+      title/.style={fill=hijau,draw=none},
+      title label font=\scriptsize\color{white},
+      bar/.style={fill=biru!75,draw=none},
+      bar height=0.55,
+      bar label font=\scriptsize,
+      milestone/.style={fill=merah,draw=none},
+      milestone label font=\scriptsize\bfseries\color{merah},
+      bar label node/.append style={align=right}
+    ]{1}{18}
+    \gantttitle{Bulan ke- (18 = tutup pendaftaran LPDP)}{18}\\
+    \gantttitlelist{1,...,18}{1}\\
+    \ganttbar{Topik riset dan data awal}{1}{3}\\
+    \ganttbar{Persiapan dan tes IELTS/TOEFL}{2}{7}\\
+    \ganttbar{Riset kampus dan calon supervisor}{3}{6}\\
+    \ganttbar{Kontak supervisor, revisi proposal}{5}{9}\\
+    \ganttbar{Aplikasi kampus}{8}{11}\\
+    \ganttbar{Menunggu dan mengejar LoA}{11}{16}\\
+    \ganttbar{Izin/tugas belajar, rekomendasi}{12}{15}\\
+    \ganttbar{Esai dan proposal versi LPDP}{14}{17}\\
+    \ganttmilestone{Submit LPDP}{18}
+  \end{ganttchart}
+  \sumber{Ilustrasi; sesuaikan dengan siklus penerimaan kampus tujuan.}
+  \note{Jelaskan cara membaca grafik dari kanan: tentukan dulu tahap LPDP yang dituju (mis.\ Tahap 1 atau Tahap 2 2028), lalu hitung mundur. Untuk Jepang, perhatikan dua jendela masuk (April dan Oktober) yang memengaruhi kapan LoA bisa terbit.}
+\end{frame}
+
+\begin{frame}{Memilih kampus dan supervisor}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \setlength\itemsep{0.35em}
+        \item \alert{Kecocokan supervisor $>$ peringkat kampus}
+        \item Baca 3--5 paper terbaru calon supervisor; lihat mahasiswa bimbingannya dan ke mana mereka lulus
+        \item Cek \textbf{daftar perguruan tinggi tujuan} dan daftar prioritas LPDP
+        \item Perhatikan sistem: berbasis riset murni atau ada \textit{coursework} panjang
+        \item Bandingkan durasi tipikal dengan batas \textbf{48 bulan}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \renewcommand{\arraystretch}{1.25}
+      \footnotesize
+      \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.6cm}@{}}
+        \toprule
+        \textbf{Sistem} & \textbf{Ciri umum} \\
+        \midrule
+        Jepang & Program doktor 3 tahun setelah S2; kuat di relasi supervisor \\
+        Inggris/Eropa & 3--4 tahun, fokus riset \\
+        Australia & 3--4 tahun, berbasis riset \\
+        AS & 5--6 tahun, \textit{coursework} dan ujian kualifikasi \\
+        \bottomrule
+      \end{tabular}
+      \par\smallskip{\scriptsize\color{abu}Gambaran umum; cek ketentuan tiap prodi.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Anatomi email ke calon supervisor}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{enumerate}\small
+        \setlength\itemsep{0.3em}
+        \item \textbf{Subjek} spesifik
+        \item \textbf{Siapa Anda}: satu kalimat (dosen FEB UNDIP, bidang)
+        \item \textbf{Kecocokan}: sebut satu paper beliau dan kaitannya dengan rencana riset Anda
+        \item \textbf{Rencana riset}: 3--4 kalimat (pertanyaan, data, metode)
+        \item \textbf{Permintaan jelas}: apakah beliau menerima mahasiswa doktoral untuk tahun ...?
+        \item Lampiran: \textbf{CV} dan \textbf{proposal 2--3 halaman}
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{tcolorbox}[colback=white,colframe=biru,boxrule=0.6pt,arc=2pt,title=Contoh subjek,fonttitle=\bfseries\small]
+        \footnotesize\ttfamily Prospective PhD student (LPDP-funded): village infrastructure and local growth in Indonesia
+      \end{tcolorbox}
+      \vspace{0.2em}
+      \begin{alertblock}{Hindari}
+        \footnotesize
+        \begin{itemize}
+          \item Email massal tanpa menyebut riset beliau
+          \item Lampiran panjang tanpa ringkasan
+          \item Menanyakan hal yang sudah ada di situs prodi
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \note{Sebutkan bahwa menyebut status ``calon awardee LPDP'' atau ``mendaftar LPDP'' membantu, karena supervisor tahu pendanaan tidak membebani anggaran mereka. Tunjukkan contoh email Anda sendiri (yang sudah disamarkan) bila ada.}
+\end{frame}
+
+\begin{frame}{Proposal riset (1.500--2.500 kata)}
+  \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+      \textbf{\color{hijau}Struktur yang diminta LPDP}
+      \begin{enumerate}\small
+        \item Judul
+        \item Latar belakang
+        \item Rumusan masalah
+        \item Pertanyaan penelitian
+        \item Alasan pemilihan topik
+        \item Metode dan desain
+        \item Signifikansi
+        \item Daftar pustaka
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \textbf{\color{hijau}Tips untuk ekonom}
+      \begin{itemize}\small
+        \setlength\itemsep{0.3em}
+        \item Satu pertanyaan utama yang \alert{bisa dijawab} dalam 3--4 tahun
+        \item Tunjukkan \textbf{data yang realistis}: Susenas, Sakernas, PODES, IFLS, data satelit (\textit{nighttime lights}), data administratif
+        \item Jelaskan \textbf{strategi identifikasi}: DiD, IV, RDD, \textit{synthetic control}
+        \item Hubungkan ke kebijakan konkret dan \textbf{daerah} (mis.\ Jawa Tengah)
+        \item Selaraskan dengan riset calon supervisor
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \sumber{Struktur: Panduan Beasiswa LPDP SHARE 2026.}
+  \note{Bila sempat, tampilkan satu halaman proposal Anda sendiri (versi aplikasi) sebagai contoh. Tunjukkan bagian strategi identifikasi dan sumber data, karena dua bagian ini paling sering lemah pada proposal ekonomi.}
+\end{frame}
+
+\begin{frame}{Esai komitmen kembali dan kontribusi (1.500--2.000 kata)}
+  \renewcommand{\arraystretch}{1.4}
+  \small
+  \begin{tabularx}{\textwidth}{@{}LL@{}}
+    \toprule
+    {\color{merah}\textbf{Esai yang lemah}} & {\color{hijau}\textbf{Esai yang kuat}} \\
+    \midrule
+    ``Saya ingin memajukan bangsa'' & Masalah spesifik yang Anda lihat di Jawa Tengah/di kampus, dengan angka \\
+    Daftar prestasi tanpa benang merah & Perjalanan yang menjelaskan \red{mengapa topik ini, mengapa Anda} \\
+    Rencana kontribusi umum & Rencana per fase: selama studi, 0--2 tahun, 2--8 tahun setelah pulang \\
+    Tidak menyebut institusi asal & Kontribusi nyata untuk FEB UNDIP: mata kuliah, lab data, bimbingan, riset bersama \\
+    Berbeda dari proposal & \red{Konsisten} dengan proposal dan jawaban wawancara \\
+    \bottomrule
+  \end{tabularx}
+  \note{Bacakan satu paragraf contoh esai yang kuat (boleh dari esai Anda yang disamarkan). Tekankan kontribusi per fase dan keterkaitan dengan FEB UNDIP serta Jawa Tengah.}
+\end{frame}
+
+\begin{frame}{Bahasa Inggris dan Tes Bakat Skolastik}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Strategi tes bahasa}
+        \small
+        \begin{itemize}
+          \item Target sejak awal: \alert{IELTS 7,0} (luar negeri, umum) atau syarat kampus bila lebih tinggi
+          \item Ambil tes pertama lebih awal untuk tahu posisi; sisakan waktu untuk tes ulang
+          \item \textit{Writing} sering menjadi penghambat skor; latih dengan menulis \textit{abstract} dan proposal Anda sendiri
+          \item Perhatikan masa berlaku \textbf{2 tahun}
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Tes Bakat Skolastik}
+        \small
+        \begin{itemize}
+          \item Wajib bagi pendaftar tanpa LoA yang memenuhi syarat
+          \item Ada \textbf{simulasi wajib} sebelum tes
+          \item Latih soal verbal, kuantitatif, dan penalaran secara rutin, bukan dikebut seminggu
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \sumber{Panduan Beasiswa LPDP SHARE 2026.}
+\end{frame}
+
+\begin{frame}{Wawancara substansi: apa yang biasanya digali}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \renewcommand{\arraystretch}{1.3}
+      \footnotesize
+      \begin{tabularx}{\linewidth}{@{}p{2.1cm}L@{}}
+        \toprule
+        \textbf{Tema} & \textbf{Contoh pertanyaan} \\
+        \midrule
+        Motivasi & Mengapa S3, mengapa sekarang, mengapa kampus itu? \\
+        Riset & Apa kebaruan riset Anda? Datanya dari mana? \\
+        Kontribusi & Apa yang berubah di FEB UNDIP 5 tahun setelah Anda pulang? \\
+        Komitmen & Bagaimana bila ditawari kerja di luar negeri? \\
+        Kesiapan & Rencana bila studi molor atau keluarga ikut? \\
+        \bottomrule
+      \end{tabularx}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{exampleblock}{Tips}
+        \small
+        \begin{itemize}
+          \item Kuasai esai dan proposal Anda sendiri
+          \item Jawab dengan contoh konkret dan angka
+          \item Latih \textit{mock interview} dengan awardee lain
+          \item Jujur bila tidak tahu; tunjukkan cara berpikir
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \sumber{Berdasarkan pengalaman awardee; panduan LPDP tidak merinci format wawancara.}
+  \note{Bagian ini paling ditunggu peserta. Ceritakan satu pertanyaan wawancara yang paling Anda ingat dan bagaimana Anda menjawabnya. Hindari memberi ``bocoran'' seolah pasti keluar; tekankan bahwa pewawancara menguji konsistensi.}
+\end{frame}
+
+\begin{frame}{Khusus dosen: urusan di rumah sendiri}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \setlength\itemsep{0.4em}
+        \item Komunikasikan rencana ke \textbf{Kaprodi, Kadep, dan Dekan} sejak awal
+        \item Urus \textbf{izin/tugas belajar} sesuai aturan universitas dan status kepegawaian
+        \item Siapkan \textbf{surat rekomendasi} dari pimpinan dan rekam jejak riset
+        \item Atur pengalihan beban mengajar dan bimbingan
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{exampleblock}{Peluang untuk fakultas}
+        \small
+        \begin{itemize}
+          \item Pemetaan dosen yang siap S3 2027--2028
+          \item Klinik proposal dan \textit{mock interview} rutin
+          \item Kelompok belajar IELTS
+          \item Jejaring alumni FEB yang sedang/sudah S3 di luar negeri
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.4em}
+  \small \isi{Konfirmasi prosedur izin/tugas belajar terbaru ke bagian SDM UNDIP}
+  \note{Bagian ini cocok dibuka untuk diskusi dengan pimpinan fakultas yang hadir: apa dukungan konkret yang bisa disiapkan fakultas tahun depan?}
+\end{frame}
+
+\begin{frame}{Kesalahan yang sering terjadi}
+  \begin{enumerate}
+    \setlength\itemsep{0.45em}
+    \item Mulai terlalu dekat dengan tenggat, sehingga \alert{LoA tidak keburu}
+    \item LoA masih \textit{conditional} dengan syarat yang \textbf{tidak diizinkan} LPDP
+    \item Nama kampus/prodi di LoA \textbf{tidak sama} dengan pilihan di sistem
+    \item Surat rekomendasi \textbf{kedaluwarsa} (lebih dari 1 tahun)
+    \item Esai generik dan tidak konsisten dengan proposal
+    \item Proposal terlalu luas, tanpa data dan metode yang jelas
+    \item Menerima dua beasiswa sekaligus (\alert{pendanaan ganda})
+    \item Tidak membaca panduan versi terbaru
+  \end{enumerate}
+\end{frame}
+
+% =====================================================================
+\section{Hidup di luar negeri}
+% =====================================================================
+
+\begin{frame}{90 hari pertama: daftar periksa}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \textbf{\color{hijau}Sebelum berangkat}
+      \begin{itemize}\footnotesize
+        \item Visa dan dokumen keluarga
+        \item Ikuti pembekalan keberangkatan LPDP
+        \item Dana cadangan 2--3 bulan
+        \item Salinan digital semua dokumen
+        \item Akomodasi sementara
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \textbf{\color{hijau}Minggu pertama}
+      \begin{itemize}\footnotesize
+        \item Lapor alamat ke pemerintah setempat
+        \item Asuransi kesehatan
+        \item Rekening bank dan nomor telepon
+        \item Lapor diri ke KBRI/KJRI
+        \item Aktifkan akun kampus
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \textbf{\color{hijau}Bulan 1--3}
+      \begin{itemize}\footnotesize
+        \item Rencana riset tertulis bersama supervisor
+        \item Jadwal rapat rutin
+        \item Laporan ke LPDP sesuai ketentuan
+        \item Gabung PPI dan komunitas
+        \item Kenali layanan konseling kampus
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.6em}
+  \begin{tcolorbox}[colback=merah!6,colframe=merah,boxrule=0.6pt,arc=2pt,left=4pt,right=4pt,top=2pt,bottom=2pt]
+    \small Pencairan dana bulan pertama bisa terlambat. \alert{Jangan berangkat tanpa dana talangan.}
+  \end{tcolorbox}
+  \note{Ceritakan minggu pertama Anda di Nagoya: urutan urusan administrasi dan apa yang Anda harap sudah diketahui sebelumnya.}
+\end{frame}
+
+\begin{frame}{Membawa keluarga}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \setlength\itemsep{0.4em}
+        \item LPDP menyediakan \textbf{tunjangan keluarga} untuk awardee doktor; pelajari syarat dan dokumennya
+        \item Visa keluarga, sekolah anak, dan izin kerja pasangan \alert{berbeda di tiap negara}
+        \item Pertimbangkan waktu: berangkat sendiri dulu, keluarga menyusul setelah tempat tinggal siap
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Diskusikan dengan pasangan}
+        \small
+        \begin{itemize}
+          \item Karier pasangan selama 3--4 tahun
+          \item Pendidikan dan bahasa anak
+          \item Ritme kerja PhD yang tidak selalu ``jam kantor''
+          \item Rencana pulang dan adaptasi kembali
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Ritme akademik doktoral}
+  \centering
+  \begin{tikzpicture}[
+      node distance=0.3cm,
+      st/.style={draw=biru,fill=biru!8,rounded corners=3pt,minimum height=1.2cm,
+                 text width=2.15cm,align=center,font=\footnotesize},
+      arr/.style={-{Stealth[length=2.5mm]},thick,biru}]
+    \node[st] (t1) {\textbf{Tahun 1}\\Kursus, tinjauan pustaka, data};
+    \node[st,right=of t1] (t2) {\textbf{Proposal}\\Ujian/sidang proposal};
+    \node[st,right=of t2] (t3) {\textbf{Tahun 2--3}\\Paper 1 dan 2, konferensi};
+    \node[st,right=of t3] (t4) {\textbf{Tahun 3--4}\\Paper 3, submit jurnal};
+    \node[st,right=of t4,fill=hijaumuda,draw=hijau] (t5) {\textbf{Disertasi}\\Sidang akhir};
+    \draw[arr] (t1)--(t2); \draw[arr] (t2)--(t3); \draw[arr] (t3)--(t4); \draw[arr] (t4)--(t5);
+  \end{tikzpicture}
+  \vspace{0.7em}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}\small
+        \item Banyak prodi kini memakai format \textbf{disertasi berbasis paper}
+        \item Tetapkan \alert{tenggat sendiri}, jangan hanya mengikuti tenggat kampus
+        \item Rapat rutin dengan agenda dan catatan tertulis
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}\small
+        \item Alat kerja: LaTeX/Overleaf, Git/GitHub, Zotero, Stata/R/Python
+        \item Kode dan data yang rapi = \textbf{replikasi} dan publikasi lebih cepat
+        \item Presentasikan di seminar sejak tahun pertama
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \sumber{Ilustrasi umum; urutan dan istilah berbeda antarnegara dan prodi.}
+\end{frame}
+
+\begin{frame}{Kesehatan mental dan komunitas}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{\color{hijau}Tantangan yang umum}
+      \begin{itemize}\small
+        \item Rasa terisolasi, terutama di musim dingin
+        \item \textit{Impostor syndrome}
+        \item Riset mandek berbulan-bulan
+        \item Tekanan dari rumah dan home base
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \textbf{\color{hijau}Yang membantu}
+      \begin{itemize}\small
+        \item Rutinitas: jam kerja, olahraga, tidur
+        \item Teman sejawat di lab dan PPI
+        \item Bicara terbuka dengan supervisor
+        \item \alert{Gunakan layanan konseling kampus} sedini mungkin; itu bagian normal dari studi
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.8em}
+  \begin{exampleblock}{Pesan}
+    \small Kemajuan PhD tidak linier. Yang menentukan biasanya \textbf{konsistensi}, bukan kecemerlangan sesaat.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Cerita dari Jepang}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{\color{hijau}Hal praktis}
+      \begin{itemize}\small
+        \item Daftarkan alamat di kantor kota/\textit{ward office} paling lambat \textbf{14 hari} setelah pindah
+        \item Ikut \textbf{Asuransi Kesehatan Nasional} (\textit{Kokumin Kenk\=o Hoken})
+        \item Sepeda adalah moda utama di banyak kota
+        \item \isi{pengalaman administrasi di Nagoya}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \textbf{\color{hijau}Budaya akademik}
+      \begin{itemize}\small
+        \item Seminar/\textit{zemi} lab yang rutin
+        \item \isi{relasi dengan supervisor, mis.\ Prof.\ Carlos Mendez}
+        \item \isi{satu pelajaran terbesar selama di GSID}
+        \item \isi{foto: lab, kampus, komunitas PPI Nagoya}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \note{Slide ini sengaja disisakan untuk cerita pribadi dan foto. Tambahkan foto dengan includegraphics bila sudah ada.}
+\end{frame}
+
+% =====================================================================
+\section{Pulang dan berkontribusi}
+% =====================================================================
+
+\begin{frame}{Setelah lulus: masa kontribusi}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \setlength\itemsep{0.4em}
+        \item Masa kontribusi \textbf{2 kali masa studi} (mis.\ studi 4 tahun $\Rightarrow$ 8 tahun)
+        \item Mulai rencanakan agenda riset pasca-PhD \alert{sejak tahun ketiga}
+        \item Jaga jejaring: supervisor, rekan lab, editor jurnal
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Bentuk kontribusi nyata di FEB}
+        \small
+        \begin{itemize}
+          \item Mata kuliah metode (kausal, spasial, data satelit)
+          \item Laboratorium data dan replikasi
+          \item Riset bersama dengan kampus tempat studi
+          \item Membimbing dosen muda menuju S3
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \sumber{Kewajiban kontribusi: Panduan Beasiswa LPDP SHARE 2026.}
+\end{frame}
+
+\begin{frame}{Rencana aksi untuk Anda}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[colback=hijaumuda,colframe=hijau,boxrule=0.6pt,arc=2pt,title=30 hari,fonttitle=\bfseries\small,height=5.2cm]
+        \footnotesize
+        \begin{itemize}
+          \item Tulis 1 paragraf pertanyaan riset
+          \item Daftar 10 calon supervisor
+          \item Tes diagnostik IELTS
+          \item Bicara dengan pimpinan
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[colback=hijaumuda,colframe=hijau,boxrule=0.6pt,arc=2pt,title=60 hari,fonttitle=\bfseries\small,height=5.2cm]
+        \footnotesize
+        \begin{itemize}
+          \item Proposal 2--3 halaman
+          \item CV akademik versi internasional
+          \item Email ke 3--5 supervisor terpilih
+          \item Jadwalkan tes resmi
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[colback=biru!8,colframe=biru,boxrule=0.6pt,arc=2pt,title=90 hari,fonttitle=\bfseries\small,height=5.2cm]
+        \footnotesize
+        \begin{itemize}
+          \item Draf esai komitmen
+          \item Pilih 2--3 kampus untuk aplikasi
+          \item \textit{Mock interview} pertama
+          \item Pantau rilis \alert{LPDP 2027}
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+  \note{Tutup dengan ajakan: siapa yang mau membentuk kelompok kecil persiapan S3? Tawarkan satu sesi lanjutan daring, misalnya klinik proposal.}
+\end{frame}
+
+\begin{frame}{Sumber resmi dan kontak}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \textbf{\color{hijau}Sumber resmi}
+      \begin{itemize}\small
+        \item Laman LPDP: \texttt{lpdp.kemenkeu.go.id}
+        \item Pusat bantuan: \texttt{bantuan.lpdp.kemenkeu.go.id}
+        \item Panduan per program (unduh versi terbaru)
+        \item Media sosial resmi LPDP untuk pengumuman jadwal
+      \end{itemize}
+      \vspace{0.5em}
+      \small \alert{Hindari} mengandalkan ringkasan pihak ketiga untuk angka dan tenggat.
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{block}{Kontak}
+        \small
+        Rusli Abdulah\\
+        \texttt{www.regio28.com}\\
+        \isi{email}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[hijau] (current page.south west) rectangle (current page.north east);
+    \node[text=white,font=\Huge\bfseries] at ($(current page.center)+(0,0.6)$) {Terima kasih};
+    \node[text=white,font=\Large] at ($(current page.center)+(0,-0.5)$) {Sesi tanya jawab};
+    \node[text=white,font=\small] at ($(current page.center)+(0,-1.4)$) {Rusli Abdulah \textbar\ www.regio28.com};
+  \end{tikzpicture}
+\end{frame}
+
+\end{document}

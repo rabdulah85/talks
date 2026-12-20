@@ -1,0 +1,21 @@
+[
+  {
+    "id": "2026-12-lpdp-feb-undip",
+    "type": "beamer",
+    "title": "Menuju PhD bersama LPDP",
+    "subtitle": "Persiapan aplikasi, strategi seleksi, dan hidup sebagai mahasiswa doktoral di luar negeri",
+    "event": "Sharing Session, FEB Universitas Diponegoro",
+    "date": "2026-12",
+    "tags": ["LPDP", "beasiswa", "PhD"]
+  },
+  {
+    "id": "2026-07-susenas-podes",
+    "type": "link",
+    "url": "https://rabdulah85.github.io/R_training/slides_susenas_podes.html",
+    "title": "Anatomi Data Susenas & PODES",
+    "subtitle": "Panduan untuk Peneliti Ekonometrika",
+    "event": "Research Training in Econometrics",
+    "date": "2026-07-07",
+    "tags": ["Susenas", "PODES", "ekonometrika"]
+  }
+]

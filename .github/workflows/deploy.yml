@@ -1,0 +1,57 @@
+# Kompilasi semua talks/*/slides.tex lalu terbitkan ke GitHub Pages setiap push ke main.
+# Aktifkan dulu: Settings > Pages > Build and deployment > Source = "GitHub Actions".
+name: Build all talks and deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile every Beamer talk
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: talks/*/slides.tex
+          work_in_root_file_dir: true
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site/talks
+          cp index.html viewer.html talks.json _site/
+          for d in talks/*/; do
+            id=$(basename "$d")
+            mkdir -p "_site/talks/$id"
+            # Hanya slides.pdf dan isi folder public/ yang diterbitkan.
+            # notes.pdf (catatan pembicara) dan file sumber tidak ikut.
+            [ -f "$d/slides.pdf" ] && cp "$d/slides.pdf" "_site/talks/$id/"
+            [ -d "$d/public" ] && cp -r "$d/public/." "_site/talks/$id/"
+          done
+          find _site -type f | sort
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,46 @@
+% =====================================================================
+%  TEMPLATE talk baru: salin folder _template menjadi talks/YYYY-MM-nama-singkat/
+%  lalu edit metadata dan isi. Kompilasi: latexmk -pdf slides.tex
+% =====================================================================
+\documentclass[aspectratio=169,11pt,xcolor=table]{beamer}
+\providecommand{\talkid}{NAMA-FOLDER} % = nama folder talk ini (untuk path gambar)
+% Tema bersama. Jalan dari folder talk (lokal) maupun dari root repo (Overleaf).
+\IfFileExists{../../theme/regio-beamer.tex}{\input{../../theme/regio-beamer}}{\input{theme/regio-beamer}}
+
+\title[Judul singkat]{Judul Presentasi}
+\subtitle{Subjudul presentasi}
+\author[Rusli Abdulah]{Rusli Abdulah}
+\institute{Ph.D.\ Candidate, GSID -- Nagoya University \;\textbar\; Peneliti INDEF}
+\date{Nama acara \\ \isi{tanggal}}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[hijau] (current page.north west) rectangle ([yshift=-0.9cm]current page.north east);
+    \fill[hijau] (current page.south west) rectangle ([yshift=0.5cm]current page.south east);
+  \end{tikzpicture}
+  \vspace{1.2cm}
+  \begin{center}
+    {\color{biru}\Huge\bfseries \inserttitle}\\[0.6em]
+    {\color{hijau}\large \insertsubtitle}\\[1.4em]
+    {\large\bfseries \insertauthor}\\[0.3em]
+    {\small \insertinstitute}\\[1.2em]
+    {\small\color{abu} \insertdate}
+  \end{center}
+\end{frame}
+
+\section{Bagian pertama}
+
+\begin{frame}{Judul slide berwarna biru}
+  \begin{itemize}
+    \item Poin biasa
+    \item Poin dengan \alert{penekanan merah}
+  \end{itemize}
+  \begin{block}{Kotak biru}
+    Isi kotak.
+  \end{block}
+  \note{Catatan pembicara untuk slide ini.}
+\end{frame}
+
+\end{document}

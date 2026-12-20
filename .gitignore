@@ -1,0 +1,17 @@
+# LaTeX build files
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+# PDF dibuat oleh GitHub Actions, tidak perlu di-commit
+*.pdf
+# Kecuali file yang sengaja diterbitkan di folder public/
+!talks/*/public/**/*.pdf
+_site/
+.DS_Store
