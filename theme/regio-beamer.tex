@@ -1,6 +1,6 @@
 % =====================================================================
 %  Tema Beamer bersama untuk semua sharing session -- Rusli Abdulah
-%  Headline/footline hijau, judul slide biru, penekanan merah (\alert / \red)
+%  Headline/footline biru INDEF, judul slide hijau, penekanan merah (\alert / \red)
 %  Dipakai dengan: \input{../../theme/regio-beamer}
 %  Dokumen harus memakai: \documentclass[aspectratio=169,11pt,xcolor=table]{beamer}
 % =====================================================================
@@ -25,22 +25,26 @@
 \fi
 
 % ---------- Warna ----------------------------------------------------
-\definecolor{hijau}{RGB}{0,104,71}       % headline & footline
+\definecolor{biruindef}{RGB}{0,61,130}  % biru INDEF (#003D82): ganti di sini bila punya kode resmi
+\definecolor{hijau}{RGB}{0,104,71}       % judul slide
 \definecolor{hijaumuda}{RGB}{226,240,232}
-\definecolor{biru}{RGB}{0,51,153}        % judul slide
+\colorlet{biru}{biruindef}              % kotak/blok, diagram
+% Peran warna: ubah dua baris ini untuk mengganti skema seluruh slide
+\colorlet{bingkai}{biruindef}           % headline, footline, slide pembatas
+\colorlet{judul}{hijau}                 % judul slide
 \definecolor{merah}{RGB}{200,16,46}      % penekanan
 \definecolor{abu}{RGB}{90,90,90}
 
 \setbeamercolor{normal text}{fg=black,bg=white}
 \setbeamercolor{structure}{fg=biru}
 \setbeamercolor{alerted text}{fg=merah}
-\setbeamercolor{frametitle}{fg=biru,bg=white}
-\setbeamercolor{title}{fg=biru}
-\setbeamercolor{subtitle}{fg=hijau}
-\setbeamercolor{headline bar}{fg=white,bg=hijau}
-\setbeamercolor{footline bar}{fg=white,bg=hijau}
-\setbeamercolor{footline mid}{fg=white,bg=hijau!80!black}
-\setbeamercolor{section in head/foot}{fg=white,bg=hijau}
+\setbeamercolor{frametitle}{fg=judul,bg=white}
+\setbeamercolor{title}{fg=judul}
+\setbeamercolor{subtitle}{fg=bingkai}
+\setbeamercolor{headline bar}{fg=white,bg=bingkai}
+\setbeamercolor{footline bar}{fg=white,bg=bingkai}
+\setbeamercolor{footline mid}{fg=white,bg=bingkai!80!black}
+\setbeamercolor{section in head/foot}{fg=white,bg=bingkai}
 \setbeamercolor{itemize item}{fg=hijau}
 \setbeamercolor{itemize subitem}{fg=hijau}
 \setbeamercolor{enumerate item}{fg=hijau}
@@ -75,7 +79,7 @@
       {\normalsize\color{abu}\insertframesubtitle}\fi
   \end{beamercolorbox}%
   \vspace*{-0.6ex}%
-  {\color{hijau}\rule{\textwidth}{1.2pt}}%
+  {\color{bingkai}\rule{\textwidth}{1.2pt}}%
 }
 \makeatother
 
@@ -96,7 +100,7 @@
 \AtBeginSection[]{%
   \begin{frame}[plain,noframenumbering]
     \begin{tikzpicture}[remember picture,overlay]
-      \fill[hijau] (current page.south west) rectangle (current page.north east);
+      \fill[bingkai] (current page.south west) rectangle (current page.north east);
       \node[text=white,font=\small] at ($(current page.center)+(0,1.1)$)
            {Bagian \thesection};
       \node[text=white,font=\Huge\bfseries,text width=0.8\paperwidth,align=center]
