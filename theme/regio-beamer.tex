@@ -14,6 +14,7 @@
 \usetikzlibrary{positioning,arrows.meta,calc}
 \usepackage{pgfgantt}
 \usepackage[most]{tcolorbox}
+\usepackage{appendixnumberbeamer} % nomor slide lampiran tidak dihitung dalam total
 
 % Lokasi gambar: folder talk dan subfolder public/, baik dikompilasi dari folder talk maupun dari root
 \providecommand{\talkid}{}
@@ -23,6 +24,8 @@
 \ifdefined\shownotes
   \setbeameroption{show only notes}
 \fi
+
+\newif\iflampiran % true setelah \mulailampiran
 
 % ---------- Warna ----------------------------------------------------
 \definecolor{biruindef}{RGB}{0,61,130}  % biru INDEF (#003D82): ganti di sini bila punya kode resmi
@@ -93,7 +96,7 @@
     \scriptsize\insertshorttitle
   \end{beamercolorbox}%
   \begin{beamercolorbox}[wd=.15\paperwidth,ht=2.6ex,dp=1ex,right,rightskip=1.2em]{footline bar}%
-    \scriptsize\insertframenumber{} / \inserttotalframenumber
+    \scriptsize\iflampiran Lampiran \insertframenumber\else\insertframenumber{} / \inserttotalframenumber\fi
   \end{beamercolorbox}}
 
 % ---------- Slide pembatas bagian ------------------------------------
@@ -114,3 +117,22 @@
 \newcommand{\isi}[1]{{\color{merah}[\,#1\,]}}  % penanda yang harus Anda isi
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 
+% ---------- Lampiran (appendix) ------------------------------------
+% \mulailampiran       : pasang setelah slide penutup; slide sesudahnya = lampiran
+% \lampiranlink{label}{teks}  : tombol kecil ke slide lampiran (dipakai di \kelampiran)
+% \kelampiran{...}     : baris tombol di pojok kanan bawah slide inti
+% \kembalikedaftar     : tombol kembali ke daftar lampiran
+\setbeamercolor{button}{bg=bingkai!12,fg=bingkai}
+\setbeamerfont{button}{size=\tiny}
+\newcommand{\lampiranlink}[2]{\hyperlink{#1}{\beamergotobutton{#2}}}
+\newcommand{\kelampiran}[1]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south east,inner sep=0pt] at ($(current page.south east)+(-0.35,0.5)$)
+      {\tiny\color{abu}Lampiran:\ #1};
+  \end{tikzpicture}}
+\newcommand{\kembalikedaftar}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south east,inner sep=0pt] at ($(current page.south east)+(-0.35,0.5)$)
+      {\hyperlink{lampiran}{\beamerreturnbutton{Daftar lampiran}}};
+  \end{tikzpicture}}
+\newcommand{\mulailampiran}{\appendix\lampirantrue}
